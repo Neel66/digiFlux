@@ -140,7 +140,7 @@ const getPredictedNextMonthExpenditure = async (user) => {
     const now = new Date();
     const threeMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 3, 1);
     const pipeline = [
-      { $match: { userId: user.userId, date: { $gte: threeMonthsAgo } } },
+      { $match: { userId: new mongoose.Types.ObjectId(user.userId), date: { $gte: threeMonthsAgo } } },
       {
         $group: {
           _id: {
