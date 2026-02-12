@@ -70,9 +70,57 @@ const deleteExpense = async (req, res) => {
   }
 };
 
+const getTop3DaysByExpenditure = async (req, res) => {
+  try {
+    const data = await expenseService.getTop3DaysByExpenditure(req.user);
+
+    res.status(200).json({
+      message: MESSAGES.TOP_DAYS_FETCHED_SUCCESSFULLY,
+      data,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message || MESSAGES.INTERNAL_SERVER_ERROR,
+    });
+  }
+};
+
+const getMonthlyExpenditureChange = async (req, res) => {
+  try {
+    const data = await expenseService.getMonthlyExpenditureChange(req.user);
+
+    res.status(200).json({
+      message: MESSAGES.MONTHLY_CHANGE_CALCULATED_SUCCESSFULLY,
+      data,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message || MESSAGES.INTERNAL_SERVER_ERROR,
+    });
+  }
+};
+
+const getPredictedNextMonthExpenditure = async (req, res) => {
+  try {
+    const data = await expenseService.getPredictedNextMonthExpenditure(req.user);
+
+    res.status(200).json({
+      message: MESSAGES.PREDICTED_EXPENDITURE_CALCULATED_SUCCESSFULLY,
+      data,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message || MESSAGES.INTERNAL_SERVER_ERROR,
+    });
+  }
+};
+
 module.exports = {
   getExpenses,
   createExpense,
   updateExpense,
   deleteExpense,
+  getTop3DaysByExpenditure,
+  getMonthlyExpenditureChange,
+  getPredictedNextMonthExpenditure,
 };

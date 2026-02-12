@@ -13,6 +13,11 @@ const MESSAGES = {
   EXPENSE_NOT_FOUND: 'Expense not found',
   EXPENSES_FETCHED_SUCCESSFULLY: 'Expenses fetched successfully',
   UNAUTHORIZED_ACCESS: 'Unauthorized access',
+  TOP_DAYS_FETCHED_SUCCESSFULLY: 'Top 3 days by expenditure fetched successfully',
+  MONTHLY_CHANGE_CALCULATED_SUCCESSFULLY: 'Monthly expenditure change calculated successfully',
+  PREDICTED_EXPENDITURE_CALCULATED_SUCCESSFULLY: 'Predicted next month expenditure calculated successfully',
+  NOT_ENOUGH_DATA_FOR_COMPARISON: 'Not found with this filter',
+  NO_DATA_AVAILABLE: 'No data available',
 };
 
 module.exports = { MESSAGES };
