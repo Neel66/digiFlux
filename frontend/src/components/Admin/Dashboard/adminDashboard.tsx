@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Tabs, Tab, Box } from '@mui/material';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import CategoryLayout from '../Categories';
-import ExpenseList from '../Expenses/ExpenseList';
+import ExpenseLayout from '../../common/Expenses';
 
 const AdminDashboard: React.FC = () => {
   const navigate = useNavigate();
@@ -39,13 +39,13 @@ const AdminDashboard: React.FC = () => {
       </div>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={activeTab} onChange={handleTabChange} aria-label="admin dashboard tabs">
-          <Tab label="Category" />
           <Tab label="Expenses" />
+          <Tab label="Category" />
         </Tabs>
       </Box>
       <Box sx={{ p: 3 }}>
-        {activeTab === 0 && <CategoryLayout />}
-        {activeTab === 1 && <ExpenseList />}
+        {activeTab === 0 && <ExpenseLayout />}
+        {activeTab === 1 && <CategoryLayout />}
       </Box>
     </div>
   );

@@ -7,5 +7,5 @@ export const AUTH_ROUTES = {
 
 export const ADMIN_ROUTES = {
   ADD_CATEGORY: '/admin/add-category',
-  GET_CATEGORIES: '/admin/categories',
+  GET_CATEGORIES: '/expenses/categories',
 };
